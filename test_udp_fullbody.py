@@ -1,6 +1,6 @@
 """
 Prueba completa sin camara: paquetes pose_v2 falsos por UDP + renders.
-Uso: blender.exe -b "untitled_fullbody.blend" --python test_udp_fullbody.py
+Uso: blender.exe -b "avatar_humanoide.blend" --python test_udp_fullbody.py
 Salida: test_out\\fullbody\\*.png
 """
 import bpy, socket, json, os, math, copy
@@ -13,7 +13,7 @@ arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
 mesh = bpy.data.objects["geometry_0"]
 
 # importar el receptor REAL
-REC = os.path.join(BASE, "blender_receiver.py")
+REC = os.path.join(BASE, "blender_consumer_modal.py")
 ns = {}
 exec(compile(open(REC, encoding="utf-8").read(), REC, "exec"), ns)
 apply_pose = ns["apply_pose"]

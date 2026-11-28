@@ -1,6 +1,6 @@
 """
 Verificacion de depsgraph para la version cuerpo completo.
-Uso: blender.exe -b "untitled_fullbody.blend" --python verify_fullbody.py
+Uso: blender.exe -b "avatar_humanoide.blend" --python verify_fullbody.py
 Comprueba que cada hueso mueve su geometria sin picos ni deformaciones raras.
 """
 import bpy, numpy as np

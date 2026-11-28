@@ -1,7 +1,7 @@
 """
 Emisor: webcam -> MediaPipe Pose (33) + MediaPipe Hands (21 por mano) -> One Euro -> UDP JSON.
 Instalar: pip install mediapipe==0.10.14 opencv-python
-Ejecutar: python sender.py   (q para salir)
+Ejecutar: python mocap_producer.py   (q para salir)
 
 Schemas:
   pose_v2 (por defecto): pose_v1 + "left_hand" / "right_hand" (21 puntos o null)

@@ -51,9 +51,10 @@ exec(open(r"C:\Users\DELL\Downloads\files (9)\blender_consumer_modal.py", encodi
 3. Mover el cuerpo delante de la cámara.
 4. Detener el teleop con **ESC** en Blender.
 
-> `sender.py` y `blender_receiver.py` se conservan como nombres internos de trabajo.
-> `mocap_producer.py` y `blender_consumer_modal.py` son las copias con los nombres
-> exigidos en los entregables.
+> Los nombres internos anteriores (`sender.py`, `blender_receiver.py`, `untitled_*.blend`)
+> se eliminaron del árbol de trabajo para dejar solo lo necesario. Si se necesitan,
+> están en el historial de Git. Los nombres oficiales son `mocap_producer.py`,
+> `blender_consumer_modal.py` y `avatar_humanoide.blend`.
 
 ---
 
@@ -77,7 +78,7 @@ exec(open(r"C:\Users\DELL\Downloads\files (9)\blender_consumer_modal.py", encodi
 | Archivo | Descripción |
 |---|---|
 | `informe_comparativo_industrial.pdf` | Comparación Rokoko/QuickMagic vs procesamiento local: latencia, costo y privacidad. |
-| `animacion_capturada.bvh` / `.fbx` | Animación exportada desde el esqueleto con keyframes de la pose completa. |
+| `animacion_capturada.bvh` | Animación exportada desde el esqueleto con keyframes de la pose completa. |
 | `retargeting_humanoide.blend` | Copia con el mapeo óseo documentado y resolución T-Pose vs A-Pose. |
 | `extract_telemetry_ros.py` / `joint_telemetry_ros.csv` | Telemetría articular temporal para ROS 2. |
 

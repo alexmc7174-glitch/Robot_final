@@ -7,24 +7,23 @@ de cada mano. Sin picos, sin torsionarse y conservando la última pose cuando la
 no ve un punto.
 
 ## 2. Archivos
-- **`untitled_fullbody.blend`**: copia de trabajo nueva (no toca los originales).
-- `untitled_final.blend`: versión anterior verificada (brazos/manos/dedos/piernas).
-- `untitled.blend`, `untitled_hands.blend`, `untitled_fixed.blend`: originales intactos.
-- `blender_receiver.py`: receptor con cuerpo completo.
-- `blender_receiver.py.bak2`, `sender.py.bak2`, `blender_receiver.py.bak_pre_fullbody`:
-  copias de seguridad antes de esta mejora.
-- `sender.py`: emisor (no hizo falta cambiarlo; ya envía los 33 puntos y 21 por mano).
-- `verify_fullbody.py`, `test_udp_fullbody.py`: verificaciones nuevas.
-- `test_out\fullbody\*.png`: renders de prueba nuevos.
+- **`avatar_humanoide.blend`**: archivo maestro con la malla y el armature completo.
+- **`mocap_producer.py`**: emisor con OpenCV, MediaPipe Pose/Hands, One Euro y UDP.
+- **`blender_consumer_modal.py`**: receptor con operator modal y cuerpo completo.
+- **`teleop_joint_state_payload.json`**: ejemplo `JointState` en radianes.
+- `verify_fullbody.py`, `test_udp_fullbody.py`: verificaciones sin cámara.
+- `test_out\fullbody\*.png`: renders de prueba.
+- Los archivos intermedios, copias `.bak`, `.blend1` y experimentos anteriores se
+  eliminaron del árbol de trabajo; siguen disponibles en el historial de Git.
 
 ## 3. Arquitectura
 Webcam → MediaPipe Pose (33) + MediaPipe Hands (21 × 2) → One Euro → UDP JSON
 `127.0.0.1:5005` → Blender (operador MODAL, timer 60 Hz, socket no bloqueante,
 descarta paquetes viejos).
 
-- Emisor: `sender.py:14` usa `pose_v2` por defecto.
-- One Euro: `sender.py:17-19` (`MIN_CUTOFF=1.0`, `BETA=0.05`, `D_CUTOFF=1.0`).
-- Receptor: `blender_receiver.py:14-27` (constantes) y `blender_receiver.py:259-313`
+- Emisor: `mocap_producer.py:14` usa `pose_v2` por defecto.
+- One Euro: `mocap_producer.py:17-19` (`MIN_CUTOFF=1.0`, `BETA=0.05`, `D_CUTOFF=1.0`).
+- Receptor: `blender_consumer_modal.py:14-27` (constantes) y `blender_consumer_modal.py:259-313`
   (modal + 60 Hz).
 
 ## 4. Contrato UDP (JSON, un paquete por frame)
@@ -42,17 +41,17 @@ descarta paquetes viejos).
 - `pose_v1`: igual, sin manos; el receptor deja manos/dedos en su última pose.
 - Unidades: metros, `pose_world_landmarks` y `multi_hand_world_landmarks`.
 - Hands: 0 muñeca; pulgar 1-4; índice 5-8; medio 9-12; anular 13-16; meñique 17-20.
-- Construcción del paquete: `sender.py:120-158`.
+- Construcción del paquete: `mocap_producer.py:120-158`.
 
 ## 5. Ejes y lados
-`mp_to_blender(p) = Vector((p[0], p[2], -p[1]))` → `blender_receiver.py:60-62`.
+`mp_to_blender(p) = Vector((p[0], p[2], -p[1]))` → `blender_consumer_modal.py:60-62`.
 Robot mirando a **-Y**, `.L` en `+X`:
 
-- `MIRROR=False` (`blender_receiver.py:18`): usuario izquierdo (x+) mueve robot `.L`.
-- `MIRROR=True`: se intercambian índices (`blender_receiver.py:54-57`) **y** se invierte X
-  (`blender_receiver.py:149-153` y `237-241`); usuario derecho pasa al robot `.L`.
+- `MIRROR=False` (`blender_consumer_modal.py:18`): usuario izquierdo (x+) mueve robot `.L`.
+- `MIRROR=True`: se intercambian índices (`blender_consumer_modal.py:54-57`) **y** se invierte X
+  (`blender_consumer_modal.py:149-153` y `237-241`); usuario derecho pasa al robot `.L`.
 - Asignación de manos por muñeca más cercana a Pose 15/16, no por `handedness`:
-  `sender.py:62-81`.
+  `mocap_producer.py:62-81`.
 
 ## 6. Huesos y cadenas nuevas
 Nombres originales intactos (49 huesos = 49 grupos de vértices). No se crearon huesos.
@@ -92,7 +91,7 @@ Nombres originales intactos (49 huesos = 49 grupos de vértices). No se crearon 
 - Todo se registra como operador modal y arranca solo en GUI; en background solo registra
   la clase para pruebas: `305-313`.
 
-## 8. Reglas del rig (`untitled_fullbody.blend`)
+## 8. Reglas del rig (`avatar_humanoide.blend`)
 - Igual que la versión verificada: `geometry_0` tiene 4.483 islas desconectadas; cada isla
   va completa a un solo hueso, con pesos normalizados y suavizados previamente.
 - Resto evaluado vs malla original: **0.000000062 m** (no hay deformación en reposo).
