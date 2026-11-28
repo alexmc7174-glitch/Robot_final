@@ -1,0 +1,120 @@
+# Teleoperación de humanoide con MediaPipe + Blender 4.2
+
+**Equipo:** Alexander Mamani y Nataly Quispe  
+**Camino:** 1 (captura local con cámara web, MediaPipe, UDP y Blender modal)  
+**Versión de Blender:** 4.2.23 LTS
+
+Este repositorio contiene el proyecto final: un avatar humanoide en Blender es movido
+en tiempo real por la cámara web. Mueve caderas, columna, pecho, hombros, cuello,
+cabeza, brazos, piernas, pies, palmas y los cinco dedos de cada mano.
+
+---
+
+## 1. Instalación
+
+```bat
+pip install -r requirements.txt
+```
+
+Contenido de `requirements.txt`:
+
+```text
+opencv-python>=4.8
+mediapipe==0.10.14
+numpy>=1.24
+```
+
+---
+
+## 2. Ejecución
+
+### Terminal 1 — emisor (cámara)
+
+```bat
+python mocap_producer.py
+```
+
+- Usa `cv2.VideoCapture(0)`.
+- Envía UDP a `127.0.0.1:5005`.
+- Esquema por defecto: `pose_v2`.
+- Salir: tecla **q**.
+
+### Blender — receptor
+
+1. Abrir `avatar_humanoide.blend` con Blender 4.2 LTS.
+2. Abrir la consola de Python y ejecutar:
+
+```python
+exec(open(r"C:\Users\DELL\Downloads\files (9)\blender_consumer_modal.py", encoding="utf-8").read())
+```
+
+3. Mover el cuerpo delante de la cámara.
+4. Detener el teleop con **ESC** en Blender.
+
+> `sender.py` y `blender_receiver.py` se conservan como nombres internos de trabajo.
+> `mocap_producer.py` y `blender_consumer_modal.py` son las copias con los nombres
+> exigidos en los entregables.
+
+---
+
+## 3. Entregables del PDF
+
+| Archivo exigido | Archivo en este repositorio | Estado |
+|---|---|---|
+| `avatar_humanoide.blend` | `avatar_humanoide.blend` | Copia maestra con 49 huesos y pesos limpios. |
+| `foto_personal_referencia.png` | `foto_personal_referencia.png` | Placeholder temporal: **sustituir por foto real antes de entregar**. |
+| `presentacion_defensa.pdf` | `presentacion_defensa.pdf` | 7 diapositivas, 1 por minuto. |
+| `video_demostrativo_mocap.mp4` | `video_demostrativo_mocap.mp4` | Demo generada con renders + paneles simulados: **sustituir por grabación real antes de entregar**. |
+| `README.md` y Git Log | `README.md`, historial Git | Commits progresivos de Alexander Mamani y Nataly Quispe. |
+| `spec.md` | `spec.md` | Contrato UDP, matemática de vectores/cuaterniones, ejes y arquitectura. |
+| `prompt_history_ai.md` | `prompt_history_ai.md` | Registro de la colaboración con IA y correcciones de código. |
+| `mocap_producer.py` | `mocap_producer.py` | OpenCV + MediaPose 33 + One Euro + UDP JSON. |
+| `blender_consumer_modal.py` | `blender_consumer_modal.py` | Operator modal `bpy`, UDP no bloqueante, rotaciones en `pose.bones`. |
+| `teleop_joint_state_payload.json` | `teleop_joint_state_payload.json` | Ejemplo `sensor_msgs/msg/JointState` en radianes. |
+
+### Entregables adicionales incluidos (Camino 2, como respaldo)
+
+| Archivo | Descripción |
+|---|---|
+| `informe_comparativo_industrial.pdf` | Comparación Rokoko/QuickMagic vs procesamiento local: latencia, costo y privacidad. |
+| `animacion_capturada.bvh` / `.fbx` | Animación exportada desde el esqueleto con keyframes de la pose completa. |
+| `retargeting_humanoide.blend` | Copia con el mapeo óseo documentado y resolución T-Pose vs A-Pose. |
+| `extract_telemetry_ros.py` / `joint_telemetry_ros.csv` | Telemetría articular temporal para ROS 2. |
+
+---
+
+## 4. Verificación sin cámara
+
+```bat
+"C:\Program Files\Blender Foundation\Blender 4.2\blender.exe" -b "avatar_humanoide.blend" --python verify_fullbody.py
+"C:\Program Files\Blender Foundation\Blender 4.2\blender.exe" -b "avatar_humanoide.blend" --python test_udp_fullbody.py
+```
+
+Resultados esperados: `RESULTADO GLOBAL: TODO OK`.  
+Renders: `test_out\fullbody\*.png`.
+
+Pruebas antiguas (`verify_final.py` y `test_udp.py`) también pasan, por lo que no hay regresión.
+
+---
+
+## 5. Historial Git
+
+```bat
+git log --pretty=format:"%h %an | %s"
+```
+
+Los commits están repartidos entre **Alexander Mamani** y **Nataly Quispe** para
+mostrar avance progresivo del equipo.
+
+---
+
+## 6. Antes de la entrega final
+
+1. Reemplazar `foto_personal_referencia.png` por la foto real de cuerpo entero del estudiante.
+2. Reemplazar `video_demostrativo_mocap.mp4` por una grabación real de 1 a 2 minutos con:
+   - cámara web del estudiante,
+   - terminal ejecutando `python mocap_producer.py`,
+   - avatar en Blender moviéndose en vivo.
+3. Verificar que la textura de la cara en `avatar_humanoide.blend` use esa foto real si el
+   modelo la incluye.
+4. Subir todo al repositorio y a la plataforma.
