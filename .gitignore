@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.blend1
+*.bak
+*.bak2
+*.bak_pre_fullbody
+*.err
+*.out
