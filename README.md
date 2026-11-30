@@ -73,15 +73,6 @@ exec(open(r"C:\Users\DELL\Downloads\files (9)\blender_consumer_modal.py", encodi
 | `blender_consumer_modal.py` | `blender_consumer_modal.py` | Operator modal `bpy`, UDP no bloqueante, rotaciones en `pose.bones`. |
 | `teleop_joint_state_payload.json` | `teleop_joint_state_payload.json` | Ejemplo `sensor_msgs/msg/JointState` en radianes. |
 
-### Entregables adicionales incluidos (Camino 2, como respaldo)
-
-| Archivo | Descripción |
-|---|---|
-| `informe_comparativo_industrial.pdf` | Comparación Rokoko/QuickMagic vs procesamiento local: latencia, costo y privacidad. |
-| `animacion_capturada.bvh` | Animación exportada desde el esqueleto con keyframes de la pose completa. |
-| `retargeting_humanoide.blend` | Copia con el mapeo óseo documentado y resolución T-Pose vs A-Pose. |
-| `extract_telemetry_ros.py` / `joint_telemetry_ros.csv` | Telemetría articular temporal para ROS 2. |
-
 ---
 
 ## 4. Verificación sin cámara
@@ -92,9 +83,7 @@ exec(open(r"C:\Users\DELL\Downloads\files (9)\blender_consumer_modal.py", encodi
 ```
 
 Resultados esperados: `RESULTADO GLOBAL: TODO OK`.  
-Renders: `test_out\fullbody\*.png`.
-
-Pruebas antiguas (`verify_final.py` y `test_udp.py`) también pasan, por lo que no hay regresión.
+Los renders se regeneran automáticamente en `test_out\fullbody\`.
 
 ---
 
