@@ -65,7 +65,7 @@ exec(open(r"C:\Users\DELL\Downloads\files (9)\blender_consumer_modal.py", encodi
 | `avatar_humanoide.blend` | `avatar_humanoide.blend` | Copia maestra con 49 huesos y pesos limpios. |
 | `foto_personal_referencia.png` | `foto_personal_referencia.png` | Placeholder temporal: **sustituir por foto real antes de entregar**. |
 | `presentacion_defensa.pdf` | `presentacion_defensa.pdf` | 7 diapositivas, 1 por minuto. |
-| `video_demostrativo_mocap.mp4` | `video_demostrativo_mocap.mp4` | Demo generada con renders + paneles simulados: **sustituir por grabación real antes de entregar**. |
+| `video_demostrativo_mocap.mp4` | `video_demostrativo_mocap.mp4` | Video real de 70 s en HD: cámara de la estudiante + terminal + avatar en Blender. |
 | `README.md` y Git Log | `README.md`, historial Git | Commits progresivos de Alexander Mamani y Nataly Quispe. |
 | `spec.md` | `spec.md` | Contrato UDP, matemática de vectores/cuaterniones, ejes y arquitectura. |
 | `prompt_history_ai.md` | `prompt_history_ai.md` | Registro de la colaboración con IA y correcciones de código. |
@@ -110,10 +110,8 @@ mostrar avance progresivo del equipo.
 ## 6. Antes de la entrega final
 
 1. Reemplazar `foto_personal_referencia.png` por la foto real de cuerpo entero del estudiante.
-2. Reemplazar `video_demostrativo_mocap.mp4` por una grabación real de 1 a 2 minutos con:
-   - cámara web del estudiante,
-   - terminal ejecutando `python mocap_producer.py`,
-   - avatar en Blender moviéndose en vivo.
+2. Video real listo: `video_demostrativo_mocap.mp4` usa la grabación de la estudiante
+   (`video_demostr.mp4`) en el panel de cámara, junto con la terminal y el avatar.
 3. Verificar que la textura de la cara en `avatar_humanoide.blend` use esa foto real si el
    modelo la incluye.
 4. Crear el repositorio en GitHub/GitLab, hacer `git push` y subir el enlace a la plataforma.
