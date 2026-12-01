@@ -1,7 +1,8 @@
 """
-Emisor: webcam -> MediaPipe Pose (33) + MediaPipe Hands (21 por mano) -> One Euro -> UDP JSON.
-Instalar: pip install mediapipe==0.10.14 opencv-python
-Ejecutar: python mocap_producer.py   (q para salir)
+Emisor: webcam O video -> MediaPipe Pose (33) + Hands (21 por mano) -> One Euro -> UDP JSON.
+Instalar: pip install -r requirements.txt
+Ejecutar: python mocap_producer.py          (webcam en vivo, q para salir)
+          python mocap_producer_video.py    (imitar video_demostrativo_mocap.mp4)
 
 Schemas:
   pose_v2 (por defecto): pose_v1 + "left_hand" / "right_hand" (21 puntos o null)
@@ -12,6 +13,11 @@ import mediapipe as mp
 
 UDP_ADDR = ("127.0.0.1", 5005)
 SEND_SCHEMA = "pose_v2"   # cambiar a "pose_v1" para compatibilidad total con el receptor viejo
+
+# None = usar webcam. Si le pones una ruta, el avatar imita ese video.
+VIDEO_SOURCE = None
+LOOP_VIDEO = True        # al terminar el video, volver al inicio
+VIDEO_FPS_LIMIT = True   # reproducir a la velocidad real del video
 
 # --- Parametros One Euro (los pide la "mutacion" en vivo: cutoff / beta) ---
 MIN_CUTOFF = 1.0   # menor = mas suave (mas lag en reposo)
@@ -106,12 +112,28 @@ def main():
     hands = mp.solutions.hands.Hands(static_image_mode=False, max_num_hands=2,
                                     model_complexity=1, min_detection_confidence=0.5,
                                     min_tracking_confidence=0.5)
-    cap = cv2.VideoCapture(0)
+    cap = cv2.VideoCapture(VIDEO_SOURCE if VIDEO_SOURCE else 0)
+    src_fps = cap.get(cv2.CAP_PROP_FPS) if VIDEO_SOURCE else 0.0
+    next_time = time.time()
     seq = 0
     while cap.isOpened():
+        if VIDEO_SOURCE and VIDEO_FPS_LIMIT and src_fps > 0:
+            wait = next_time - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            else:
+                next_time = time.time()
+            next_time += 1.0 / src_fps
         ok, frame = cap.read()
+        if not ok and VIDEO_SOURCE and LOOP_VIDEO:
+            cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+            next_time = time.time()
+            continue
         if not ok:
             break
+        if VIDEO_SOURCE:
+            cv2.putText(frame, "MODO VIDEO - imitando", (10, 28),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2, cv2.LINE_AA)
         t = time.time()
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         res_pose = pose.process(rgb)

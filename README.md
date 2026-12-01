@@ -39,6 +39,24 @@ python mocap_producer.py
 - Esquema por defecto: `pose_v2`.
 - Salir: tecla **q**.
 
+### Terminal 1 — emisor (imitar un video)
+
+```bat
+python mocap_producer_video.py
+```
+
+También puedes hacer doble clic en:
+
+```text
+ejecutar_video.bat
+```
+
+- El avatar imita `video_demostrativo_mocap.mp4`.
+- El video se repite en bucle y se reproduce a su velocidad real.
+- La ventana del emisor dice `MODO VIDEO - imitando`.
+- Sigue necesitando Blender abierto con el receptor activo.
+- Salir: tecla **q**.
+
 ### Blender — receptor
 
 1. Abrir `avatar_humanoide.blend` con Blender 4.2 LTS.
