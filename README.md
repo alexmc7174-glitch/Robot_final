@@ -105,8 +105,6 @@ exec(open(r"C:\Users\DELL\Downloads\files (9)\blender_consumer_modal.py", encodi
 | Archivo | Descripción |
 |---|---|
 | `informe_proyecto_final.pdf` | Informe final completo Camino 1 y Camino 2 con formato EMI (8 páginas). |
-| `informe_proyecto_final.md` | Versión editable del informe. |
-| `generar_informe_pdf.py` | Script que regenera el PDF del informe. |
 
 ---
 
