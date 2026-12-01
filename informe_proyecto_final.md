@@ -66,7 +66,7 @@ Publicación determinista en ROS 2 (/joint_states)
 ## 2. Estructura del Proyecto en GitHub y Herramientas Utilizadas
 
 Repositorio local: `C:\Users\DELL\Downloads\files (9)`.  
-Archivos versionados: **24**. historial con commits progresivos de Alexander Mamani y Nataly Quispe.
+Archivos versionados: **26**. historial con commits progresivos de Alexander Mamani y Nataly Quispe.
 
 | Archivo | Rol | Camino |
 |---|---|---|
@@ -84,7 +84,6 @@ Archivos versionados: **24**. historial con commits progresivos de Alexander Mam
 | `foto_personal_referencia.png` | Foto de referencia frente/perfil *(placeholder)* | 1 y 2 |
 | `presentacion_defensa.pdf` | Presentación de defensa (7 páginas) | 1 y 2 |
 | `video_demostrativo_mocap.mp4` | Video demostrativo oficial | 1 y 2 |
-| `video_demostr.mp4` | Clip original enviado por la estudiante | 1 |
 | `video_en_blender.blend` | Video cargado en el Video Sequencer de Blender | 1 |
 | `teleop_joint_state_payload.json` | Ejemplo de payload JointState con 49 joints | 1 y 2 |
 | `informe_comparativo_industrial.pdf` | Análisis comparativo (3 páginas) | 2 |
@@ -93,6 +92,9 @@ Archivos versionados: **24**. historial con commits progresivos de Alexander Mam
 | `retargeting_humanoide.blend` | Escena de retargeting y mapeo óseo | 2 |
 | `extract_telemetry_ros.py` | Extracción de trayectorias articulares a CSV | 2 |
 | `joint_telemetry_ros.csv` | Dataset de telemetría (2.205 filas) | 2 |
+| `informe_proyecto_final.pdf` | Informe final completo con formato EMI (8 páginas) | 1 y 2 |
+| `informe_proyecto_final.md` | Versión editable del informe final | 1 y 2 |
+| `generar_informe_pdf.py` | Script que regenera el informe en PDF | 1 y 2 |
 | `.gitignore` | Exclusiones de Git | 1 y 2 |
 
 ### 2.1 Herramientas Utilizadas en el Camino 1 y Camino 2
@@ -282,6 +284,7 @@ Durante el desarrollo se aplicó ingeniería de contexto asistida por IA para va
 | `b7a5017` | 2026-11-30 | alexander mamani | feat: integrar video real de la estudiante al demo HD |
 | `a45ab0f` | 2026-11-30 | alexander mamani | feat: usar video enviado y dejarlo listo en Blender |
 | `f3744f4` | 2026-11-30 | alexander mamani | feat: modo video para que el avatar imite el clip enviado |
+| `60013e7` | 2026-12-01 | alexander mamani | docs: informe final completo Camino 1 y Camino 2 con formato EMI |
 
 ### 5.1 Resumen de Responsabilidades por Integrante
 
@@ -307,9 +310,7 @@ ESC detiene el teleop en Blender · q detiene el emisor
 
 **Figura 5.** Frame extraído de `video_demostrativo_mocap.mp4`, evidencia del video monocular usado para la captura y el retargeting.
 
-**Figura 6.** Vista del modelo/robot de referencia (`robot.GLB.jpg`) conservado en el repositorio.
-
-**Figura 7.** Registro de ejecución de telemetría: `extract_telemetry_ros.py` → `joint_telemetry_ros.csv` (2.205 filas) para ROS 2.
+**Figura 6.** Registro de ejecución de telemetría: `extract_telemetry_ros.py` → `joint_telemetry_ros.csv` (2.205 filas) para ROS 2.
 
 ---
 

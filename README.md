@@ -1,7 +1,7 @@
 # Teleoperación de humanoide con MediaPipe + Blender 4.2
 
 **Equipo:** Alexander Mamani y Nataly Quispe  
-**Camino:** 1 (captura local con cámara web, MediaPipe, UDP y Blender modal)  
+**Caminos:** 1 y 2 (captura local en tiempo real y telemetría/retargeting para ROS 2)  
 **Versión de Blender:** 4.2.23 LTS
 
 Este repositorio contiene el proyecto final: un avatar humanoide en Blender es movido
@@ -83,7 +83,7 @@ exec(open(r"C:\Users\DELL\Downloads\files (9)\blender_consumer_modal.py", encodi
 | `avatar_humanoide.blend` | `avatar_humanoide.blend` | Copia maestra con 49 huesos y pesos limpios. |
 | `foto_personal_referencia.png` | `foto_personal_referencia.png` | Placeholder temporal: **sustituir por foto real antes de entregar**. |
 | `presentacion_defensa.pdf` | `presentacion_defensa.pdf` | 7 diapositivas, 1 por minuto. |
-| `video_demostrativo_mocap.mp4` | `video_demostrativo_mocap.mp4` | Video real de 70 s en HD: cámara de la estudiante + terminal + avatar en Blender. |
+| `video_demostrativo_mocap.mp4` | `video_demostrativo_mocap.mp4` | Clip real de la estudiante (21,11 s, 478×850). Pendiente de grabar la versión definitiva de 1 a 2 min en HD con pantalla dividida. |
 | `README.md` y Git Log | `README.md`, historial Git | Commits progresivos de Alexander Mamani y Nataly Quispe. |
 | `spec.md` | `spec.md` | Contrato UDP, matemática de vectores/cuaterniones, ejes y arquitectura. |
 | `prompt_history_ai.md` | `prompt_history_ai.md` | Registro de la colaboración con IA y correcciones de código. |
@@ -99,6 +99,14 @@ exec(open(r"C:\Users\DELL\Downloads\files (9)\blender_consumer_modal.py", encodi
 | `animacion_capturada.fbx` / `.bvh` | ambos archivos | Animación de 45 frames con el esqueleto animado. |
 | `retargeting_humanoide.blend` | `retargeting_humanoide.blend` | Mapeo óseo y resolución T-Pose vs A-Pose documentadas. |
 | `extract_telemetry_ros.py` y `joint_telemetry_ros.csv` | ambos archivos | Telemetría articular de 2.205 filas para ROS 2. |
+
+### Informe final adicional
+
+| Archivo | Descripción |
+|---|---|
+| `informe_proyecto_final.pdf` | Informe final completo Camino 1 y Camino 2 con formato EMI (8 páginas). |
+| `informe_proyecto_final.md` | Versión editable del informe. |
+| `generar_informe_pdf.py` | Script que regenera el PDF del informe. |
 
 ---
 
@@ -128,8 +136,8 @@ mostrar avance progresivo del equipo.
 ## 6. Antes de la entrega final
 
 1. Reemplazar `foto_personal_referencia.png` por la foto real de cuerpo entero del estudiante.
-2. Video real listo: `video_demostrativo_mocap.mp4` usa la grabación de la estudiante
-   (`video_demostr.mp4`) en el panel de cámara, junto con la terminal y el avatar.
+2. Video real listo: `video_demostrativo_mocap.mp4` es el clip enviado por la estudiante.
+   Falta grabar la versión definitiva de 1 a 2 minutos en HD con cámara + terminal + avatar.
 3. Verificar que la textura de la cara en `avatar_humanoide.blend` use esa foto real si el
    modelo la incluye.
 4. Crear el repositorio en GitHub/GitLab, hacer `git push` y subir el enlace a la plataforma.

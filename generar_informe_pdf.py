@@ -30,7 +30,6 @@ pdfmetrics.registerFont(TTFont("Mono", r"C:\Windows\Fonts\consola.ttf"))
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, "informe_proyecto_final.pdf")
 IMG_VIDEO = r"C:\Users\DELL\AppData\Local\Temp\opencode\evidencia_camino2.png"
-IMG_ROBOT = os.path.join(BASE, "robot.GLB.jpg")
 
 NAVY = colors.HexColor("#12304A")
 BLUE = colors.HexColor("#315A77")
@@ -258,7 +257,7 @@ s.append(Paragraph("Figura 2. Esquema detallado del Camino 2 desde la grabación
 
 # ---------- 2 ----------
 s.append(Paragraph("2. Estructura del Proyecto en GitHub y Herramientas Utilizadas", styles["H1"]))
-s.append(p("Repositorio local: C:\\Users\\DELL\\Downloads\\files (9). Archivos versionados: 24. Historial con commits progresivos de Alexander Mamani y Nataly Quispe."))
+s.append(p("Repositorio local: C:\\Users\\DELL\\Downloads\\files (9). Archivos versionados: 26. Historial con commits progresivos de Alexander Mamani y Nataly Quispe."))
 repo_rows = [
     ["avatar_humanoide.blend", "Escena 3D principal, armature de 49 huesos e iluminación", "1"],
     ["mocap_producer.py", "Captura OpenCV/MediaPipe, One Euro y emisión UDP", "1"],
@@ -274,7 +273,6 @@ repo_rows = [
     ["foto_personal_referencia.png", "Foto de referencia frente/perfil (placeholder)", "1 y 2"],
     ["presentacion_defensa.pdf", "Presentación de defensa (7 páginas)", "1 y 2"],
     ["video_demostrativo_mocap.mp4", "Video demostrativo oficial", "1 y 2"],
-    ["video_demostr.mp4", "Clip original enviado por la estudiante", "1"],
     ["video_en_blender.blend", "Video cargado en el Video Sequencer de Blender", "1"],
     ["teleop_joint_state_payload.json", "Ejemplo de payload JointState con 49 joints", "1 y 2"],
     ["informe_comparativo_industrial.pdf", "Análisis comparativo (3 páginas)", "2"],
@@ -283,6 +281,9 @@ repo_rows = [
     ["retargeting_humanoide.blend", "Escena de retargeting y mapeo óseo", "2"],
     ["extract_telemetry_ros.py", "Extracción de trayectorias articulares a CSV", "2"],
     ["joint_telemetry_ros.csv", "Dataset de telemetría (2.205 filas)", "2"],
+    ["informe_proyecto_final.pdf", "Informe final completo con formato EMI (8 páginas)", "1 y 2"],
+    ["informe_proyecto_final.md", "Versión editable del informe final", "1 y 2"],
+    ["generar_informe_pdf.py", "Script que regenera el informe en PDF", "1 y 2"],
     [".gitignore", "Exclusiones de Git", "1 y 2"],
 ]
 s.append(table(["Archivo", "Rol", "Camino"], repo_rows, [5.0 * cm, 8.6 * cm, 2.0 * cm]))
@@ -414,6 +415,7 @@ s.append(table(
         ["b7a5017", "2026-11-30", "alexander mamani", "feat: integrar video real de la estudiante al demo HD"],
         ["a45ab0f", "2026-11-30", "alexander mamani", "feat: usar video enviado y dejarlo listo en Blender"],
         ["f3744f4", "2026-11-30", "alexander mamani", "feat: modo video para que el avatar imite el clip enviado"],
+        ["60013e7", "2026-12-01", "alexander mamani", "docs: informe final completo Camino 1 y Camino 2 con formato EMI"],
     ],
     [2.0 * cm, 2.3 * cm, 3.2 * cm, 8.1 * cm],
 ))
@@ -441,14 +443,9 @@ if os.path.exists(IMG_VIDEO):
         scaled_image(IMG_VIDEO, 4.6 * cm, 8.0 * cm),
         Paragraph("Figura 5. Frame extraído de video_demostrativo_mocap.mp4, evidencia del video monocular usado para la captura y el retargeting.", styles["Figura"]),
     ]))
-if os.path.exists(IMG_ROBOT):
-    s.append(KeepTogether([
-        scaled_image(IMG_ROBOT, 6.2 * cm, 6.2 * cm),
-        Paragraph("Figura 6. Vista del modelo/robot de referencia (robot.GLB.jpg) conservado en el repositorio.", styles["Figura"]),
-    ]))
 s.append(KeepTogether([
-    code("extract_telemetry_ros.py → joint_telemetry_ros.csv\n2.205 filas · 49 joints · radianes · nombres URDF"),
-    Paragraph("Figura 7. Registro de ejecución de telemetría: extract_telemetry_ros.py → joint_telemetry_ros.csv (2.205 filas) para ROS 2.", styles["Figura"]),
+    code("extract_telemetry_ros.py -> joint_telemetry_ros.csv\n2.205 filas . 49 joints . radianes . nombres URDF"),
+    Paragraph("Figura 6. Registro de ejecución de telemetría: extract_telemetry_ros.py -> joint_telemetry_ros.csv (2.205 filas) para ROS 2.", styles["Figura"]),
 ]))
 
 # ---------- 7 ----------
