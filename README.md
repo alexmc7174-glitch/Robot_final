@@ -73,6 +73,15 @@ exec(open(r"C:\Users\DELL\Downloads\files (9)\blender_consumer_modal.py", encodi
 | `blender_consumer_modal.py` | `blender_consumer_modal.py` | Operator modal `bpy`, UDP no bloqueante, rotaciones en `pose.bones`. |
 | `teleop_joint_state_payload.json` | `teleop_joint_state_payload.json` | Ejemplo `sensor_msgs/msg/JointState` en radianes. |
 
+### Entregables Camino 2 (también obligatorios según el PDF)
+
+| Archivo exigido | Archivo en este repositorio | Estado |
+|---|---|---|
+| `informe_comparativo_industrial.pdf` | `informe_comparativo_industrial.pdf` | 3 páginas: nube vs procesamiento local, latencia y costos. |
+| `animacion_capturada.fbx` / `.bvh` | ambos archivos | Animación de 45 frames con el esqueleto animado. |
+| `retargeting_humanoide.blend` | `retargeting_humanoide.blend` | Mapeo óseo y resolución T-Pose vs A-Pose documentadas. |
+| `extract_telemetry_ros.py` y `joint_telemetry_ros.csv` | ambos archivos | Telemetría articular de 2.205 filas para ROS 2. |
+
 ---
 
 ## 4. Verificación sin cámara
@@ -107,4 +116,5 @@ mostrar avance progresivo del equipo.
    - avatar en Blender moviéndose en vivo.
 3. Verificar que la textura de la cara en `avatar_humanoide.blend` use esa foto real si el
    modelo la incluye.
-4. Subir todo al repositorio y a la plataforma.
+4. Crear el repositorio en GitHub/GitLab, hacer `git push` y subir el enlace a la plataforma.
+   (`gh` no está instalado en esta PC; el repo actual es local y se sube desde el navegador o con Git.)

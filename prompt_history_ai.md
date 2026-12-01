@@ -179,8 +179,8 @@ El PDF `entregables.pdf` pedía nombres específicos. La IA ayudó a:
 - Crear `presentacion_defensa.pdf` de 7 diapositivas.
 - Crear `video_demostrativo_mocap.mp4` de demostración con paneles.
 - Crear `teleop_joint_state_payload.json` con convención `JointState`.
-- Crear entregables de respaldo del Camino 2; posteriormente se eliminaron del
-  árbol final para dejar solo los archivos necesarios.
+- Crear entregables obligatorios del Camino 2: informe industrial, BVH y FBX,
+  `retargeting_humanoide.blend` y telemetría ROS.
 - Inicializar Git con commits progresivos de Alexander Mamani y Nataly Quispe.
 
 **Observación honesta:** la foto personal y la grabación de video real dependen del
