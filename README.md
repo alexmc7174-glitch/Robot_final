@@ -63,7 +63,7 @@ ejecutar_video.bat
 2. Abrir la consola de Python y ejecutar:
 
 ```python
-exec(open(r"C:\Users\DELL\Downloads\files (9)\blender_consumer_modal.py", encoding="utf-8").read())
+exec(open(r"C:\Users\DELL\Downloads\Robot_final\blender_consumer_modal.py", encoding="utf-8").read())
 ```
 
 3. Mover el cuerpo delante de la cámara.

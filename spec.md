@@ -119,12 +119,12 @@ Nombres originales intactos (49 huesos = 49 grupos de vértices). No se crearon 
 1. Instalar dependencias: `pip install -r requirements.txt`.
 2. Emisor (PC con cámara): `python mocap_producer.py` → `q` para salir.
 3. Blender: abrir `avatar_humanoide.blend`.
-4. En la consola de Python de Blender: `exec(open(r"C:\Users\DELL\Downloads\files (9)\blender_consumer_modal.py", encoding="utf-8").read())`
+4. En la consola de Python de Blender: `exec(open(r"C:\Users\DELL\Downloads\Robot_final\blender_consumer_modal.py", encoding="utf-8").read())`
 5. Mover brazos, manos, dedos, torso, cabeza y piernas delante de la cámara.
    `ESC` detiene el teleop.
 6. Sin cámara, verificar:
-   - `"C:\Program Files\Blender Foundation\Blender 4.2\blender.exe" -b "C:\Users\DELL\Downloads\files (9)\avatar_humanoide.blend" --python "C:\Users\DELL\Downloads\files (9)\verify_fullbody.py"`
-   - `"C:\Program Files\Blender Foundation\Blender 4.2\blender.exe" -b "C:\Users\DELL\Downloads\files (9)\avatar_humanoide.blend" --python "C:\Users\DELL\Downloads\files (9)\test_udp_fullbody.py"`
+   - `"C:\Program Files\Blender Foundation\Blender 4.2\blender.exe" -b "C:\Users\DELL\Downloads\Robot_final\avatar_humanoide.blend" --python "C:\Users\DELL\Downloads\Robot_final\verify_fullbody.py"`
+   - `"C:\Program Files\Blender Foundation\Blender 4.2\blender.exe" -b "C:\Users\DELL\Downloads\Robot_final\avatar_humanoide.blend" --python "C:\Users\DELL\Downloads\Robot_final\test_udp_fullbody.py"`
 
 ## 11. Formulación matemática y arquitectura desacoplada
 

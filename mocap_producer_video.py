@@ -9,6 +9,6 @@ Antes debe estar Blender abierto con blender_consumer_modal.py ejecutado.
 import os
 import mocap_producer as productor
 
-BASE = r"C:\Users\DELL\Downloads\files (9)"
+BASE = os.path.dirname(os.path.abspath(__file__))
 productor.VIDEO_SOURCE = os.path.join(BASE, "video_demostrativo_mocap.mp4")
 productor.main()

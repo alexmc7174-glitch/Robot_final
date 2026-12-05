@@ -6,7 +6,7 @@ Salida: test_out\\fullbody\\*.png
 import bpy, socket, json, os, math, copy
 import numpy as np
 
-BASE = r"C:\Users\DELL\Downloads\files (9)"
+BASE = os.path.dirname(os.path.abspath(__file__))
 OUTDIR = os.path.join(BASE, "test_out", "fullbody")
 os.makedirs(OUTDIR, exist_ok=True)
 arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
